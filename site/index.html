@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__ · __TAGLINE__</title>
+<meta name="description" content="__TAGLINE__ An open-source agent skill and zero-dependency Node CLI.">
+<link rel="canonical" href="https://isatimur.github.io/__NAME__/">
+<meta name="theme-color" content="#fbfbfa">
+<meta property="og:type" content="website">
+<meta property="og:title" content="__TITLE__">
+<meta property="og:description" content="__TAGLINE__">
+<meta property="og:url" content="https://isatimur.github.io/__NAME__/">
+<meta property="og:image" content="https://isatimur.github.io/__NAME__/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="__TITLE__: __TAGLINE__">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="wordmark" href="./" aria-label="__NAME__ home">__NAME__</a>
+    <nav aria-label="Sections">
+      <ul class="nav">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#themes">Themes</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="https://github.com/isatimur/__NAME__">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">__TITLE__ · open-source agent skill</p>
+        <h1>__TAGLINE__</h1>
+        <p class="lede">Tell your coding agent what you need in plain words. It writes a small JSON file, checks it, and renders a print-ready page you can open, print or share.</p>
+        <div class="cta">
+          <a class="btn" href="#install">Install the skill</a>
+          <a class="btn btn-quiet" href="https://github.com/isatimur/__NAME__">Read the source</a>
+        </div>
+        <p class="one-liner"><code>npx skills add isatimur/__NAME__</code></p>
+      </div>
+      <div class="hero-art">
+        <a class="sheet sheet-back" href="examples/seed-swap-signal.html"><img src="shots/signal.jpg" width="796" height="1120" alt="The example card in the signal theme: a bold condensed headline over an orange label"></a>
+        <a class="sheet sheet-front" href="examples/seed-swap-ruled.html"><img src="shots/ruled.jpg" width="796" height="1120" alt="The example card in the ruled theme: typewriter text on a ruled index card"></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="what-title">
+    <div class="wrap">
+      <h2 id="what-title">What it does</h2>
+      <ul class="facts">
+        <li><b>Rough notes in.</b> Paste what you have. The agent asks only for what is missing.</li>
+        <li><b>One page out.</b> A self-contained HTML file sized for print, with the text fitted to the page.</li>
+        <li><b>Themes with character.</b> Each theme has its own type and layout, not just a new colour.</li>
+        <li><b>Any script.</b> User text is escaped, and Arabic or Hebrew runs right to left.</li>
+        <li><b>No dependencies.</b> One Node script. Playwright is optional, for PDF export.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-title">
+    <div class="wrap two-col">
+      <div>
+        <h2 id="how-title">Ask your agent</h2>
+        <blockquote class="ask">“Make a card for Saturday’s seed swap at the allotments. Ten till noon, bring labelled envelopes.”</blockquote>
+      </div>
+      <ol class="steps">
+        <li>Asks for the details it does not have yet.</li>
+        <li>Shows your text in every theme, so you can pick one.</li>
+        <li>Writes a small JSON file next to your notes.</li>
+        <li>Validates it and fixes every problem it finds.</li>
+        <li>Renders the page and opens it for you to print.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="themes" class="band" aria-labelledby="themes-title">
+    <div class="wrap">
+      <h2 id="themes-title">Themes</h2>
+      <p class="section-lede">Every image here is real output from the engine. Open one to see the page itself.</p>
+      <div class="themes">
+        <figure>
+          <a href="examples/seed-swap-ruled.html"><img src="shots/ruled.jpg" width="796" height="1120" loading="lazy" alt="Ruled theme: typewriter text on a ruled index card with a red rule"></a>
+          <figcaption><b>ruled</b> Typewriter type on a ruled index card.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/seed-swap-signal.html"><img src="shots/signal.jpg" width="796" height="1120" loading="lazy" alt="Signal theme: a condensed black headline, serif text and one orange label"></a>
+          <figcaption><b>signal</b> Swiss poster: loud headline, calm serif text.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">Install</h2>
+      <div class="install">
+        <div>
+          <h3>Claude Code plugin</h3>
+          <pre><code>/plugin marketplace add isatimur/__NAME__
+/plugin install __NAME__@__NAME__</code></pre>
+        </div>
+        <div>
+          <h3>Any agent, via skills.sh</h3>
+          <pre><code>npx skills add isatimur/__NAME__</code></pre>
+        </div>
+        <div>
+          <h3>Command line</h3>
+          <pre><code>npx __NAME__ render notes.json --out card.html</code></pre>
+        </div>
+      </div>
+      <p class="note">Node 20 or newer. Nothing else to install.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <p class="wordmark">__NAME__</p>
+    <p>Open source under the MIT licence. <a href="https://github.com/isatimur/__NAME__">Source on GitHub</a>.</p>
+    <p>More agent skills: <a href="https://github.com/isatimur/presentation-md">presentation-md</a>, <a href="https://github.com/isatimur/menu-md">menu-md</a>, <a href="https://github.com/isatimur/invoice-md">invoice-md</a>, <a href="https://github.com/isatimur/certificate-md">certificate-md</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

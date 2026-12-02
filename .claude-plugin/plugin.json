@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "__NAME__",
+  "displayName": "__TITLE__",
+  "version": "0.1.0",
+  "description": "__TAGLINE__ One HTML file, print-ready, with themes. Install: /plugin marketplace add isatimur/__NAME__.",
+  "author": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "homepage": "https://isatimur.github.io/__NAME__/",
+  "repository": "https://github.com/isatimur/__NAME__",
+  "license": "MIT",
+  "keywords": ["print", "html", "pdf", "agent-skill", "claude-code", "claude-skill"]
+}

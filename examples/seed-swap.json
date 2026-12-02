@@ -1,0 +1,10 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/__NAME__/main/schema/__NAME__.schema.json",
+  "kicker": "Fernhill Allotments · Plot 14",
+  "title": "Seed swap on Saturday",
+  "body": "Bring what you saved from last summer. Take what you will grow this spring.\n\n- Label each envelope with the plant and the year\n- Beans, squash and tomatoes go fast, so come early\n- Spare pots and canes are welcome too\n\nTea and a warm shed from 10:00 until noon.",
+  "footer": "Saturday 14 March · 10:00 to 12:00 · the green shed",
+  "theme": "ruled",
+  "paper": "a6",
+  "lang": "en"
+}

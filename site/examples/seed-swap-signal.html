@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seed swap on Saturday</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&amp;display=swap">
+<style>
+@page{size:105mm 148mm;margin:0}
+:root{--page-w:105mm;--page-h:148mm}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#e8e8e4;min-height:100vh;display:flex;flex-wrap:wrap;gap:40px;justify-content:center;align-items:flex-start;padding:40px 16px}
+.card{position:relative;flex:none;width:var(--w);height:var(--h);overflow:hidden;display:flex;flex-direction:column;
+  font-size:calc(var(--k) * var(--scale, 1) * 10pt);box-shadow:0 1px 2px rgba(0,0,0,.08),0 14px 36px rgba(0,0,0,.14);overflow-wrap:anywhere}
+.card-head{flex:none}
+.card-body{flex:1 1 auto;min-height:0;overflow:hidden}
+.card-body p+p,.card-body p+ul,.card-body ul+p,.card-body ul+ul{margin-top:.7em}
+.card-body ul{list-style:none}
+.card-body li{position:relative;padding-inline-start:1.2em}
+.card-body li+li{margin-top:.2em}
+.card-foot{flex:none}
+.preview{display:flex;flex-direction:column;align-items:center;gap:12px}
+.preview figcaption{font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c}
+.preview figcaption span{color:#5f6368;font-weight:400}
+@media print{
+  html,body{width:var(--page-w);height:var(--page-h)}
+  body{background:none;padding:0;display:block;min-height:0}
+  .card{box-shadow:none}
+}
+
+.theme-signal{background:#ffffff;color:#111111;font-family:"Source Serif 4","Iowan Old Style",Georgia,"Noto Naskh Arabic","Noto Serif JP",serif;
+  padding:calc(var(--k)*7mm) calc(var(--k)*7mm) calc(var(--k)*6mm);border-top:calc(var(--k)*3.2mm) solid #111111}
+.theme-signal .card-kicker{display:inline-block;background:#ff4f14;color:#fff;font-family:"Archivo","Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:.78em;letter-spacing:.08em;text-transform:uppercase;padding:.35em .6em .3em;margin-bottom:.8em}
+.theme-signal .card-title{font-family:"Archivo","Helvetica Neue",Arial,"Noto Sans Arabic",sans-serif;font-stretch:70%;font-weight:850;font-size:2.5em;line-height:.94;letter-spacing:-.005em;word-spacing:.12em;text-transform:uppercase}
+.theme-signal .card-body{margin-top:calc(var(--k)*4mm);padding-top:calc(var(--k)*3mm);border-top:.35mm solid #111111;font-size:1.04em;line-height:1.42}
+.theme-signal .card-body li::before{content:"";position:absolute;inset-inline-start:0;top:.48em;width:.42em;height:.42em;background:#ff4f14}
+.theme-signal .card-foot{margin-top:calc(var(--k)*3mm);padding-top:calc(var(--k)*2mm);border-top:.35mm solid #111111;font-family:"Archivo","Helvetica Neue",Arial,sans-serif;font-size:.74em;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+
+</style>
+</head>
+<body>
+<article class="card theme-signal" style="--w:105mm;--h:148mm;--k:1.0000">
+<header class="card-head"><p class="card-kicker" dir="auto">Fernhill Allotments · Plot 14</p><h1 class="card-title" dir="auto">Seed swap on Saturday</h1></header>
+<div class="card-body"><p dir="auto">Bring what you saved from last summer. Take what you will grow this spring.</p>
+<ul><li dir="auto">Label each envelope with the plant and the year</li><li dir="auto">Beans, squash and tomatoes go fast, so come early</li><li dir="auto">Spare pots and canes are welcome too</li></ul>
+<p dir="auto">Tea and a warm shed from 10:00 until noon.</p></div>
+<footer class="card-foot" dir="auto">Saturday 14 March · 10:00 to 12:00 · the green shed</footer>
+</article>
+<script>(function(){function fit(){var bad=0;document.querySelectorAll('.card').forEach(function(c){var b=c.querySelector('.card-body');var s=1;c.style.setProperty('--scale','1');while(b&&b.scrollHeight>b.clientHeight+1&&s>0.56){s=Math.round((s-0.03)*100)/100;c.style.setProperty('--scale',String(s));}c.setAttribute('data-scale',String(s));if(b&&b.scrollHeight>b.clientHeight+1)bad++;});document.documentElement.setAttribute('data-fit',bad?'overflow':'ok');}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);})();</script>
+</body>
+</html>

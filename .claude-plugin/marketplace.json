@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace-manifest.json",
+  "name": "__NAME__",
+  "owner": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "description": "__TAGLINE__ Install via /plugin marketplace add isatimur/__NAME__ or npx skills add isatimur/__NAME__.",
+  "plugins": [
+    {
+      "name": "__NAME__",
+      "source": "./",
+      "description": "__NAME__ skill: rough notes → JSON → validate → theme previews → one print-ready HTML file.",
+      "homepage": "https://isatimur.github.io/__NAME__/",
+      "license": "MIT",
+      "keywords": ["print", "html", "pdf", "agent-skill"]
+    }
+  ]
+}
