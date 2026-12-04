@@ -27,10 +27,10 @@ Below, `ENGINE` stands for the full path to `scripts/__NAME__.mjs`.
 
 ## Rules
 
-- **Never invent facts.** Use only the dates, times, places, prices and names the user gives. Ask for what is missing.
-- **Keep the user's words.** Fix spelling and make lists tidy. Do not add claims, slogans or quotes.
-- **Keep the user's files.** Do not overwrite or delete their notes or JSON.
-- Write the card in the user's language. Set `lang` so Arabic, Hebrew, Persian and Urdu read right to left.
+- **The user's facts only.** Every date, time, place, price and name on the card comes from the user. Ask for what is missing.
+- **The user's words.** Fix spelling and tidy lists; the claims and phrasing stay theirs.
+- **New files beside theirs.** Write the JSON and HTML as new files next to the user's notes; their own files stay as they are.
+- **The user's language.** Write the card in it, and set `lang` so Arabic, Hebrew, Persian and Urdu read right to left.
 
 ## Workflow
 
@@ -39,6 +39,8 @@ Below, `ENGINE` stands for the full path to `scripts/__NAME__.mjs`.
 Ask in one message for what you do not have yet: the title, the main text, and an optional label above the title (`kicker`) and line at the foot (`footer`). Ask for the paper size only if the user cares (default A6).
 
 If the user says "no questions", take the defaults: theme `ruled`, paper `a6`, no kicker, no footer. Say which defaults you took.
+
+Done when: you have a title and the main text, or the user chose the defaults.
 
 ### 2. Write the JSON
 
@@ -65,6 +67,8 @@ node "ENGINE" validate card.json
 
 Fix every error and run it again. Read the warnings too: a long body shrinks the text to fit.
 
+Done when: validate reports no errors, and you have noted each warning for the report.
+
 ### 4. Show the themes
 
 Skip this step when the user named a theme. Otherwise render every theme side by side and ask the user to pick one. The themes are in [references/themes.md](references/themes.md).
@@ -75,6 +79,8 @@ node "ENGINE" preview card.json --out card-previews.html
 
 Open the file: `open` on macOS, `xdg-open` on Linux, `start` on Windows.
 
+Done when: the user has picked a theme.
+
 ### 5. Render and open
 
 ```bash
@@ -84,6 +90,8 @@ node "ENGINE" render card.json --theme ruled --paper a6 --out card.html
 Open `card.html`. To print: margins "None", "Background graphics" on, scale 100%.
 
 `node "ENGINE" pdf card.html --out card.pdf` writes a PDF when Playwright is installed. If it is not, the command says so; tell the user to print from the browser instead.
+
+Done when: `card.html` exists and is open for the user.
 
 ## Report back
 
