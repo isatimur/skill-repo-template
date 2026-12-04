@@ -29,6 +29,7 @@ Keep the shape: engine inside the skill, thin wrapper in `cli/`, no top-level `b
 - [ ] **Print fits the page.** `npm run print-check` passes: every example × theme × paper (A4 and US Letter at least) prints to the expected page count at a readable size.
 - [ ] **Five themes** with distinct typographic identity: each has its own type pairing and layout, not just a new colour. No defaults: no Inter + purple gradient, no cream + terracotta.
 - [ ] The CLI exits 0 on success, 1 on bad input, 2 on usage errors, and every error says how to fix it.
+- [ ] **SKILL.md reads as steps for the user's agent.** The description starts with what the skill makes and lists each distinct request it handles once. Rules state the target behaviour ("the user's facts only"). Every workflow step ends with a `Done when:` line the agent can check. Field and theme detail lives in `references/`, linked from the step that needs it.
 
 ## 2. Site
 
