@@ -2,9 +2,9 @@
 // site links and npm pack contents. The same checks run as `npm run check`.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { checkRepo } from '../scripts/check-repo.mjs';
+import { checkRepo } from 'skill-kit';
 
-test('scripts/check-repo.mjs finds no problems', () => {
-  const { problems } = checkRepo();
+test('the repo check (skill-kit) finds no problems', () => {
+  const { problems } = checkRepo({ log: () => {} });
   assert.deepEqual(problems, []);
 });

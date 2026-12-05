@@ -8,15 +8,18 @@ If the placeholders are still in place, rename them first. The script edits ever
 
 ```bash
 node scripts/new-skill.mjs --name your-name-md --title "Your title" --tagline "One sentence that ends with a full stop."
+npm install        # fetches skill-kit, the shared tooling
 npm test && npm run check
 ```
+
+The tools (print check, shots, og image, repo check, and the CI, Pages and release jobs) live in [skill-kit](https://github.com/isatimur/skill-kit). This repo keeps only `scripts/print-cases.mjs` (what the print check prints), `scripts/build-site.mjs` and `scripts/og/og.html`. `new-skill.mjs` renames the adapter with everything else.
 
 Then replace the demo (a note card) with your document. The demo lives in:
 
 - `skills/<name>/scripts/`: the engine (`<name>.mjs`, `lib/`, `themes/`)
 - `skills/<name>/SKILL.md` and `skills/<name>/references/`
 - `schema/<name>.schema.json` and its copy `skills/<name>/schema.json`
-- `examples/`, the tests in `test/`, and the copy on `site/index.html`
+- `examples/`, the tests in `test/`, `scripts/print-cases.mjs` and the copy on `site/index.html`
 
 Keep the shape: engine inside the skill, thin wrapper in `cli/`, no top-level `bin/` or `themes/`.
 

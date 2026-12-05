@@ -2,7 +2,7 @@
 //   site/examples/<example>-<theme>.html  every example in every theme
 //   site/shots/<theme>.jpg                 a screenshot of the first example per theme
 //   site/sitemap.xml                       the home page plus every example page
-// Run: npm run site            (shots need Playwright; skip them with --no-shots)
+// Run: npm run site            (shots need Playwright and skill-kit; skip them with --no-shots)
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -43,18 +43,16 @@ writeFileSync(
 console.log(`wrote site/sitemap.xml: ${urls.length} URLs`);
 
 if (!process.argv.includes('--no-shots')) {
-  const { loadPlaywright, openCard } = await import('./load-playwright.mjs');
-  const { chromium } = loadPlaywright();
-  const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: 900, height: 1000 }, deviceScaleFactor: 2 });
+  const { withBrowser } = await import('skill-kit');
   const first = path.basename(examples[0], '.json');
-  for (const p of pages.filter((x) => x.name === first)) {
-    await openCard(page, p.out);
-    const fit = await page.evaluate(() => document.documentElement.dataset.fit);
-    if (fit !== 'ok') throw new Error(`${p.out}: the text does not fit the page`);
-    const target = path.join(shotDir, `${p.theme}.jpg`);
-    await (await page.$('.card')).screenshot({ path: target, type: 'jpeg', quality: 86 });
-    console.log(`shot site/shots/${p.theme}.jpg`);
-  }
-  await browser.close();
+  await withBrowser(async ({ page, open }) => {
+    for (const p of pages.filter((x) => x.name === first)) {
+      await open(p.out);
+      const fit = await page.evaluate(() => document.documentElement.dataset.fit);
+      if (fit !== 'ok') throw new Error(`${p.out}: the text does not fit the page`);
+      const target = path.join(shotDir, `${p.theme}.jpg`);
+      await (await page.$('.card')).screenshot({ path: target, type: 'jpeg', quality: 86 });
+      console.log(`shot site/shots/${p.theme}.jpg`);
+    }
+  }, { viewport: { width: 900, height: 1000 }, deviceScaleFactor: 2 });
 }

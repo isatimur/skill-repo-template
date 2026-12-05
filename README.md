@@ -78,8 +78,10 @@ The input format is in [skills/__NAME__/references/schema.md](skills/__NAME__/re
 
 ## Develop
 
+Run `npm install` once. It fetches [skill-kit](https://github.com/isatimur/skill-kit), which runs the checks below.
+
 ```bash
-npm test             # engine, XSS, CLI and repo tests (node --test, no dependencies)
+npm test             # engine, XSS, CLI and repo tests (node --test)
 npm run check        # manifests, versions, layout, site links, npm pack contents
 npm run print-check  # every example x theme x paper prints on one page (needs Playwright)
 npm run site         # rebuild site/examples, site/shots and the sitemap (needs Playwright)

@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { checkRepo } from 'skill-kit';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const T = (s) => `__${s}__`; // built from parts so the script does not rewrite these
@@ -41,8 +42,12 @@ test('new-skill.mjs renames every placeholder and the result passes its checks',
 
   const v = node(['cli/demo-md.mjs', 'validate', 'examples/seed-swap.json']);
   assert.equal(v.status, 0, v.stderr);
-  const check = node(['scripts/check-repo.mjs']);
-  assert.equal(check.status, 0, check.stderr + check.stdout);
+  // The repo check lives in skill-kit now; run it on the renamed copy.
+  const check = checkRepo({ root: dir, log: () => {} });
+  assert.deepEqual(check.problems, []);
+  // The print adapter was renamed with everything else and still lists every case.
+  const adapter = fs.readFileSync(path.join(dir, 'scripts/print-cases.mjs'), 'utf8');
+  assert.match(adapter, /skills\/demo-md\/scripts\/lib\/render\.mjs/);
 
   assert.equal(node(['scripts/new-skill.mjs', '--help']).status, 1, 'the script is gone');
   fs.rmSync(dir, { recursive: true, force: true });

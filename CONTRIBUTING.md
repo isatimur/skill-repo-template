@@ -5,7 +5,7 @@ For a big change, open an issue first so we can agree on the plan.
 
 ## Set up
 
-You need Node 20 or newer. There is nothing to install.
+You need Node 20 or newer. The product has no runtime dependencies. Dev tooling (print check, shots, og image, repo check) comes from [skill-kit](https://github.com/isatimur/skill-kit), so run `npm install` once.
 
 ```bash
 git clone https://github.com/isatimur/__NAME__.git
@@ -20,7 +20,7 @@ The engine has no runtime dependencies. Keep it that way.
 - `skills/__NAME__/`: the skill. `SKILL.md`, `references/`, `schema.json` and the engine in `scripts/`. This folder is all that `npx skills add` copies, so the engine must work from here alone.
 - `cli/__NAME__.mjs`: a thin wrapper for `npx __NAME__`. Do not add a top-level `bin/` or `themes/` folder; they break plugin install.
 - `schema/__NAME__.schema.json`: the public schema. `skills/__NAME__/schema.json` is a copy, and a test keeps them equal.
-- `scripts/`: repo tools (site, shots, og image, print check, repo check). They are not shipped to npm.
+- `scripts/`: this repo's own tool inputs: `build-site.mjs`, `print-cases.mjs` (what the print check prints) and `og/og.html`. The tools themselves (print check, shots, og image, repo check) live in skill-kit. Nothing here is shipped to npm.
 
 ## Run the checks
 
