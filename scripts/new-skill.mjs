@@ -7,7 +7,8 @@
 //   1. Checks the inputs: --name is kebab-case, --title and --tagline are one line each.
 //   2. Replaces __NAME__, __TITLE__ and __TAGLINE__ in every text file, escaped for
 //      the file type (JSON strings, HTML text, plain text elsewhere).
-//   3. Renames every file and folder whose name holds __NAME__.
+//   3. Renames every file and folder whose name holds __NAME__. The print adapter
+//      (scripts/print-cases.mjs) gets the same replacements as any other file.
 //   4. Deletes itself and test/new-skill.test.mjs, then lists any token left over.
 // Add --dry-run to see what would change without touching a file.
 // Images (og.png, icons, shots) still show the old text: run npm run site and npm run og after.
@@ -119,7 +120,8 @@ if (left.length) die(`placeholders remain in:\n  ${left.join('\n  ')}`);
 console.log(`
 done: ${name} ("${title}"). Edited ${edited} files, renamed ${toRename.length} paths.
 Next:
-  1. npm test && npm run check          the renamed demo must pass as-is
+  1. npm install                        fetches skill-kit (print check, shots, og, repo check)
+     npm test && npm run check          the renamed demo must pass as-is
   2. Replace the demo engine in skills/${name}/scripts/ with your document
   3. npm run site && npm run og         real shots, og.png and icons
   4. Work through TEMPLATE.md before the first release`);

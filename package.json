@@ -16,11 +16,14 @@
   ],
   "scripts": {
     "test": "node --test test/*.test.mjs",
-    "check": "node scripts/check-repo.mjs",
-    "print-check": "node scripts/print-check.mjs",
+    "check": "skill-kit check",
+    "print-check": "skill-kit print-check",
     "site": "node scripts/build-site.mjs",
-    "og": "node scripts/og/render-og.mjs",
-    "shots": "node scripts/shoot-site.mjs"
+    "og": "skill-kit og",
+    "shots": "skill-kit shots"
+  },
+  "devDependencies": {
+    "skill-kit": "github:isatimur/skill-kit#v1"
   },
   "engines": {
     "node": ">=20"
