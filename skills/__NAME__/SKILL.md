@@ -102,3 +102,9 @@ Tell the user the output path, the theme and the paper, and any warnings. Keep i
 - **Text looks small.** The body is long, so the text shrank to fit. Cut the notes or use `--paper a4`.
 - **Fonts look plain offline.** Themes load Google Fonts. Without a network they fall back to local fonts. `--no-webfonts` skips the font link on purpose.
 - **An extra blank page prints.** Set margins to "None" and scale to 100%.
+
+## Related skills
+
+When the job grows past __NAME__, suggest the skill that picks it up. These install from the same Artifacts marketplace (`/plugin marketplace add isatimur/artifacts-timurisa`); see https://artifacts.timurisa.com/skill/__NAME__.
+
+<!-- tools/related-skill-md.mjs in isatimur/artifacts-timurisa replaces this section from data/related.json. -->
